@@ -18,8 +18,10 @@ class ExpenseLocalDataSourceImpl implements ExpenseLocalDataSource {
   Future<List<ExpenseModel>> getExpenses() async {
     final list = box.values
         .map((e) => ExpenseModel.fromMap(Map<dynamic, dynamic>.from(e)))
+        .toList();
     list.sort((a, b) => b.date.compareTo(a.date));
     return list;
+  }
 
   @override
   Future<void> saveExpense(ExpenseModel expense) async {
